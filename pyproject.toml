@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "booking-service"
+version = "0.1.0"
+description = "Test task: Django REST API for appointment bookings."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "celery>=5.6.3",
+    "django>=6.0.6",
+    "drf-spectacular[sidecar]>=0.29,<1.0",
+    "djangorestframework>=3.17.1",
+    "psycopg2-binary>=2.9.12",
+    "python-dotenv>=1.2.2",
+    "redis>=8.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3,<10.0",
+    "pytest-django>=4.9,<5.0",
+    "ruff>=0.8,<1.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["bookings*", "config*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+testpaths = ["bookings/tests"]
+addopts = "-ra --strict-markers --reuse-db"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "D"]
+ignore = [
+    "D100",  # Missing docstring in public module.
+    "D104",  # Missing docstring in public package.
+    "D106",  # Missing docstring in public nested class.
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"bookings/migrations/*.py" = ["D101", "D102", "D103"]
+"bookings/tests/*.py" = ["D101", "D102", "D103"]
+"manage.py" = ["D103"]
